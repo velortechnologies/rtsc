@@ -1,11 +1,11 @@
 [package]
 name = "rtsc-derive"
-version = "0.1.0"
+version = "0.2.0"
 edition = "2021"
-authors = ["Serhij S. <div@altertech.com>"]
+authors = ["Serhij S. <s@g5.is>"]
 license = "Apache-2.0"
 description = "Derive macros for RTSC"
-repository = "https://github.com/roboplc/rtsc"
+repository = "https://github.com/velortechnologies/rtsc"
 keywords = ["realtime", "robots", "plc", "industrial"]
 readme = "README.md"
 

@@ -8,15 +8,15 @@ use syn::{parse_macro_input, Data, DeriveInput, Fields, Lit, Meta, NestedMeta};
 /// Atrributes (should be spcified for each enum variant):
 ///
 /// * `data_delivery` - Specifies the delivery policy for a variant. The value can be one of the
-/// following: `single`, `single_optional`, `optional`, `always`. If not specified, the default is
-/// *always*.
+///   following: `single`, `single_optional`, `optional`, `always`. If not specified, the default is
+///   *always*.
 ///
 /// * `data_priority` - Specifies the priority for a variant, lower is better. The value must be an
-/// integer. If not specified, the default is *100*.
+///   integer. If not specified, the default is *100*.
 ///
 /// * `data_expires` - Specifies if the data expires. The value must be a function that returns
-/// boolean. If not specified, the default is *false* (i.e. data does not expire). For named
-/// associated data, the source MUST be stored in `value` field.
+///   boolean. If not specified, the default is *false* (i.e. data does not expire). For named
+///   associated data, the source MUST be stored in `value` field.
 ///
 /// Example:
 ///
@@ -93,7 +93,7 @@ pub fn data_policy_derive(input: TokenStream) -> TokenStream {
                                 if let NestedMeta::Meta(lit) = nested_meta {
                                     expires_value = quote! { #lit(value) }
                                 } else {
-                                    panic!("data_expires value must be a function",);
+                                    panic!("data_expires value must be a function");
                                 }
                             }
                         } else {
