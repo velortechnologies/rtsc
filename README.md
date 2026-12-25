@@ -98,6 +98,3 @@ The trait is automatically implemented for:
 
 * `parking_lot::Condvar` (requires `parking_lot` feature)
 
-## References
-
-RTSC is a part of [RoboPLC](https://www.roboplc.com) project.

@@ -109,7 +109,6 @@ macro_rules! channel_bounded {
 
 #[cfg(test)]
 mod test {
-    use crate::channel_bounded;
     use std::{thread, time::Duration};
 
     #[test]

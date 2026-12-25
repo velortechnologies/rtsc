@@ -28,21 +28,11 @@ impl Operation {
     }
     /// Check if the operation has timed out and return remaining duration
     pub fn remaining(&self) -> Result<Duration, Error> {
-        let elapsed = self.t.elapsed();
-        if elapsed > self.timeout {
-            Err(Error::Timeout)
-        } else {
-            Ok(self.timeout - elapsed)
-        }
+        self.remaining_for(self.timeout)
     }
     /// Check if the operation has timed out and return remaining duration for a specific timeout
     pub fn remaining_for(&self, timeout: Duration) -> Result<Duration, Error> {
-        let elapsed = self.t.elapsed();
-        if elapsed > timeout {
-            Err(Error::Timeout)
-        } else {
-            Ok(timeout - elapsed)
-        }
+        timeout.checked_sub(self.t.elapsed()).ok_or(Error::Timeout)
     }
     /// Check if the operation has enough time for the expected duration
     pub fn enough(&self, expected: Duration) -> Result<(), Error> {

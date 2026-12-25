@@ -180,8 +180,6 @@ mod test {
         Error,
     };
 
-    use crate::policy_channel_bounded;
-
     #[derive(Debug)]
     enum Message {
         #[allow(dead_code)]

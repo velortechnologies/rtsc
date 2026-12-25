@@ -249,7 +249,7 @@ struct Send<'a, T: Sized, S: ChannelStorage<T>> {
 
 #[pinned_drop]
 #[allow(clippy::needless_lifetimes)]
-impl<'a, T: Sized, S: ChannelStorage<T>> PinnedDrop for Send<'a, T, S> {
+impl<T: Sized, S: ChannelStorage<T>> PinnedDrop for Send<'_, T, S> {
     fn drop(self: Pin<&mut Self>) {
         if self.queued {
             self.channel.0.data.lock().notify_send_fut_drop(self.id);

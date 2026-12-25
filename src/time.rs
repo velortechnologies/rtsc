@@ -19,15 +19,11 @@ impl DurationRT for Duration {
         } else {
             let min_ts = t.iter().min().unwrap();
             let max_ts = t.iter().max().unwrap();
-            max_ts.as_duration() - min_ts.as_duration() <= *self
+            max_ts.as_duration().abs_diff(min_ts.as_duration()) <= *self
         }
     }
     fn diff_abs(&self, other: Self) -> Duration {
-        if *self > other {
-            *self - other
-        } else {
-            other - *self
-        }
+        (*self).abs_diff(other)
     }
 }
 

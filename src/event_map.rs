@@ -101,7 +101,7 @@ where
         self.data.insert(key, value);
     }
     /// Gets the most closest event to the specified key point.
-    pub fn get_closest_to(&self, key: K) -> Option<EventValue<K, V, D>> {
+    pub fn get_closest_to(&self, key: K) -> Option<EventValue<'_, K, V, D>> {
         let lower: Option<K> = self
             .data
             .range(..=key.clone())
